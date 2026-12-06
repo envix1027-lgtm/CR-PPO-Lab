@@ -1,0 +1,32 @@
+# Model weights, datasets, replays, logs, and local runtime artifacts
+*.pt
+*.pth
+*.ckpt
+*.onnx
+*.safetensors
+*.parquet
+*.jsonl
+*.mmap
+*.npz
+*.npy
+*.jar
+*.class
+*.log
+*.html
+*.png
+*.jpg
+*.mp4
+*.mov
+
+# Local directories & secrets
+data/
+runs/
+external/
+scratch/
+.venv/
+__pycache__/
+.env
+.env.*
+*.key
+*.pem
+.DS_Store
