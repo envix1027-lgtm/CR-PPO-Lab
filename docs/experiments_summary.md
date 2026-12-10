@@ -31,3 +31,13 @@ All numbers below come from deterministic offline runs on local Apple Silicon (M
 | — Expert actually played in pocket | 146 (67) | `3.973 -> 3.922` (`-0.051`) | `43.8% -> 43.8%` | `58.9% -> 57.5%` | `3.875 -> 3.265` | `0.273` |
 
 **Takeaway:** Updating only `place_conv` cleanly sharpened probability calibration (`-0.75 nats` NLL) with zero card-selection drift, while greedy argmax tile error shifted modestly (`-0.017` tiles overall, `-0.051` on pocket plays), indicating that larger spatial micro improvements likely require unlocking upstream spatial conditioning (`place_res` / `film_full`) or combining with RL fine-tuning.
+
+## 3. Round 8 Recurrent PPO: Reward Shaping vs Pure Terminal Reward Ablation
+
+In multi-million-step recurrent PPO fine-tuning (`128` parallel envs, `~106k` steps/update), we eliminated two distinct collapse modes—bidirectional KL LR runaway (diluted by `~78%` `WAIT` frames) and PBRS shaping interference under finite-horizon GAE:
+
+- **Decision-frame gating (`p(wait) < 0.98`):** Isolated the `22.64%` of live frames covering `97.3%` (`512/526`) of actual card plays for KL, clip, and per-head entropy monitoring.
+- **PBRS vs Pure Terminal (`E1` vs `E2`):** With PBRS enabled (`E1`), cumulative shaping correlated negatively with episode outcome (`corr ≈ -0.68`) and drove monotonically rising decision-frame entropy. Disabling shaping (`E2`, pure `±1` terminal reward) immediately stabilized entropy (`card: 0.376 -> 0.380`, `place: 1.791 -> 1.775`), aligned advantage signs (`adv_tail_win > 0`, `adv_tail_loss < 0`), and achieved **`57.03%` (`73W–0D–55L`)** across `4/4` paired suites at `1M` steps.
+- **Continuation (`E2b`, `1.08M -> 1.50M`):** Sustained `ev = 0.949–0.956`, flat entropy, and positive-win / negative-loss tail advantages across `u=011..014` before hitting a resume-time snapshot cache bug at `u=015`.
+
+See [docs/r8_ablation_and_diagnostics_log.md](r8_ablation_and_diagnostics_log.md) for the full elimination matrix and per-update telemetry.

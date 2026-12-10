@@ -75,7 +75,8 @@ To improve spatial micro-placement without disturbing card selection or pacing, 
 |---|---|
 | `README.md` | Project overview, methodology, and verified offline benchmark highlights |
 | `docs/architecture_and_methodology.md` | Sanitized pipeline architecture, PPO stabilization design, frozen-head BC protocol, and evaluation gates |
-| `docs/experiments_summary.md` | Structured results from small-batch PPO diagnostics, large-batch PPO `dev128`, and frozen-head placement BC |
+| `docs/experiments_summary.md` | Structured results from small-batch PPO diagnostics, large-batch PPO `dev128`, frozen-head placement BC, and R8 shaping ablation |
+| `docs/r8_ablation_and_diagnostics_log.md` | Round 8 multi-million-step PPO stability diagnostics, decision-frame gating, and PBRS vs pure terminal reward ablation log |
 | `LICENSE` | MIT License |
 
 ## License
